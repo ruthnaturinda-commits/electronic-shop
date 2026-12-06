@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VoltEdge Electronics - Kampala's trusted shop for phones, laptops, TVs and audio. Genuine products, 1-year warranty, free Kampala delivery.">
+<title>VoltEdge Electronics | Phones, Laptops & Audio in Kampala</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a'/%3E%3Cpath d='M34 12 L20 36 H30 L28 52 L44 26 H34 Z' fill='%2306b6d4'/%3E%3C/svg%3E">
+
+<!-- ============================================================
+     CSS — all styling lives here, shared by every "page"
+     ============================================================ -->
+<style>
+/* ---------- Design tokens (theme from mood board) ---------- */
+:root{
+  --navy:#0f172a;
+  --cyan:#06b6d4;
+  --amber:#f59e0b;
+  --green:#10b981;
+  --ice:#f8fafc;
+  --grey:#64748b;
+  --line:#e2e8f0;
+  --radius:12px;
+  --shadow:0 4px 18px rgba(15,23,42,.08);
+  --font-head:'Trebuchet MS',Verdana,sans-serif;
+  --font-body:'Segoe UI',Arial,sans-serif;
+}
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--navy);background:var(--ice);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+.container{width:min(1120px,92%);margin-inline:auto}
+.hidden{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header / nav ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.97);backdrop-filter:blur(6px);border-bottom:2px solid var(--cyan)}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo-link{display:flex;align-items:center;gap:.5rem;color:#fff;font-family:var(--font-head);font-weight:700;font-size:1.25rem;text-decoration:none}
+.logo-img{width:36px;height:36px}
+.logo-text{letter-spacing:.5px}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.25rem;flex-wrap:wrap}
+.main-nav a{display:block;padding:.5rem .85rem;border-radius:8px;color:#e2e8f0;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s}
+.main-nav a:hover,.main-nav a.active{background:var(--cyan);color:var(--navy);font-weight:600;text-decoration:none}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:8px;background:#1e293b;color:#fff;font-size:1.3rem}
+.cart-toggle{position:relative;background:var(--amber);color:var(--navy);font-weight:700;padding:.55rem .9rem;border-radius:8px;font-size:.95rem}
+.cart-count{background:var(--navy);color:#fff;border-radius:50%;padding:.05rem .45rem;font-size:.8rem;margin-left:.25rem}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:.95rem;text-align:center;transition:transform .15s,box-shadow .15s,background .2s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:var(--cyan);color:var(--navy)}
+.btn-primary:hover{background:#0891b2;color:#fff;box-shadow:0 6px 18px rgba(6,182,212,.35)}
+.btn-outline{border:2px solid var(--cyan);color:var(--cyan);background:transparent}
+.btn-outline:hover{background:var(--cyan);color:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:var(--ice);box-shadow:0 6px 18px rgba(255,255,255,.3)}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1e293b 100%);color:#fff;padding:3.5rem 0}
+.hero-inner{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.hero-text{flex:1 1 340px}
+.hero-visual{flex:1 1 320px;display:flex;justify-content:center}
+.hero-img{max-width:380px;width:100%}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;color:var(--cyan);font-weight:700;margin-bottom:.5rem}
+.hero h1{font-family:var(--font-head);font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-sub{font-size:1.05rem;color:#cbd5e1;max-width:520px;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.hero-trust{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem;color:var(--cyan);font-weight:600}
+
+/* ---------- Signature visual: voltage divider ---------- */
+.voltage-divider{line-height:0;background:var(--navy)}
+.voltage-divider svg{width:100%;height:40px;display:block}
+.voltage-divider path{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(6,182,212,.8));animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- Section titles ---------- */
+.section-title{font-family:var(--font-head);font-size:clamp(1.5rem,3.5vw,2.1rem);text-align:center;margin-bottom:.5rem;color:var(--navy)}
+.section-sub{text-align:center;color:var(--grey);margin-bottom:2rem}
+section{padding:3rem 0}
+.center-link{text-align:center;margin-top:2rem}
+
+/* ---------- Page hero (inner pages) ---------- */
+.page-hero{background:linear-gradient(135deg,var(--navy),#1e293b);color:#fff;padding:2.5rem 0;text-align:center}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.4rem}
+.page-hero p{color:#cbd5e1}
+
+/* ---------- USP grid ---------- */
+.usp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.usp-card{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);border-top:4px solid var(--cyan)}
+.usp-icon{font-size:2rem;margin-bottom:.6rem}
+.usp-card h3{font-family:var(--font-head);margin-bottom:.4rem;font-size:1.1rem}
+.usp-card p{color:var(--grey);font-size:.95rem}
+
+/* ---------- Product grid & cards ---------- */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.product-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;border:2px solid transparent}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(6,182,212,.22);border-color:var(--cyan)}
+.product-img-wrap{background:linear-gradient(135deg,#e0f2fe,#f0f9ff);padding:1.2rem;display:flex;justify-content:center}
+.product-img{max-height:150px;width:auto}
+.product-body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.product-cat{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);font-weight:700}
+.product-name{font-family:var(--font-head);font-size:1rem;line-height:1.3}
+.product-price{font-weight:700;color:var(--amber);font-size:1.1rem;margin-top:auto}
+.product-stock{font-size:.8rem;color:var(--green);font-weight:600}
+.btn-add{background:var(--navy);color:#fff;border-radius:8px;padding:.55rem;font-weight:600;font-size:.85rem;margin-top:.5rem;transition:background .2s}
+.btn-add:hover{background:var(--cyan);color:var(--navy)}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.5rem}
+.filter-bar input[type=search]{flex:1 1 220px;padding:.7rem 1rem;border:2px solid var(--line);border-radius:8px;font-size:.95rem}
+.filter-bar input:focus{outline:none;border-color:var(--cyan)}
+.filter-buttons{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-btn{padding:.5rem .9rem;border-radius:20px;background:#fff;border:2px solid var(--line);font-size:.85rem;font-weight:600;color:var(--grey);transition:all .2s}
+.filter-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.filter-btn.active{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.product-count{color:var(--grey);font-size:.9rem;margin-bottom:1rem}
+.no-results{text-align:center;color:var(--grey);padding:2rem}
+
+/* ---------- Recommender (signature feature) ---------- */
+.recommender-section{background:#e0f2fe}
+.recommender-box{max-width:640px;margin-inline:auto;background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+.rec-question{font-family:var(--font-head);font-size:1.1rem;margin-bottom:1rem;text-align:center}
+.rec-options{display:flex;flex-direction:column;gap:.6rem}
+.rec-btn{padding:.8rem 1rem;border:2px solid var(--line);border-radius:8px;font-weight:600;background:#fff;transition:all .2s;text-align:left}
+.rec-btn:hover{border-color:var(--cyan);background:#f0f9ff;transform:translateX(4px)}
+.rec-result{text-align:center}
+.rec-result h3{font-family:var(--font-head);color:var(--navy);margin-bottom:.5rem}
+.rec-result .rec-product{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1rem 0;padding:1rem;border:2px dashed var(--cyan);border-radius:var(--radius);background:#f0f9ff}
+.rec-result .rec-product img{max-height:90px}
+.rec-result .rec-product-info{text-align:left}
+.rec-result .rec-price{color:var(--amber);font-weight:700}
+#recReset{margin-top:1rem;display:block;margin-inline:auto}
+
+/* ---------- Testimonials / reviews ---------- */
+.testimonial-grid,.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial,.review-card{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);border-left:4px solid var(--amber)}
+.testimonial p,.review-card p{font-style:italic;color:#334155;margin-bottom:.8rem}
+.testimonial footer,.review-card .review-meta{font-weight:700;color:var(--navy);font-size:.9rem}
+.review-card .review-stars{color:var(--amber);letter-spacing:2px;margin-bottom:.5rem}
+.rating-summary{text-align:center;margin-bottom:2rem}
+.score-big{font-family:var(--font-head);font-size:3rem;font-weight:700;color:var(--navy);display:block}
+.stars{color:var(--amber);font-size:1.4rem;letter-spacing:3px}
+.rating-summary p{color:var(--grey);font-size:.9rem;margin-top:.3rem}
+
+/* ---------- Forms ---------- */
+.contact-section,.reviews-section,.about-content,.products-section{padding:3rem 0}
+.contact-grid,.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.contact-info h2,.contact-form-wrap h2,.about-text h2,.review-form-wrap h2{font-family:var(--font-head);margin-bottom:.8rem;color:var(--navy)}
+.contact-info h3,.about-text h2:not(:first-child){font-family:var(--font-head);font-size:1.15rem;margin-top:1.3rem;margin-bottom:.5rem}
+.hours-list li,.contact-methods li{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.contact-methods li{justify-content:flex-start;gap:.5rem}
+.values-list{list-style:disc;padding-left:1.3rem}
+.values-list li{margin-bottom:.5rem}
+.contact-form,.review-form{background:#fff;padding:1.8rem;border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--cyan)}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem .9rem;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-size:.95rem;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--cyan)}
+.form-note{font-size:.8rem;color:var(--grey);margin-top:.8rem;text-align:center}
+.form-status{margin-top:1rem;padding:.7rem;border-radius:8px;font-weight:600;text-align:center;font-size:.9rem}
+.form-status.ok{background:#d1fae5;color:#065f46}
+.form-status.err{background:#fee2e2;color:#991b1b}
+
+/* ---------- Team ---------- */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:1.5rem}
+.team-card{background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;box-shadow:var(--shadow)}
+.team-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--navy));color:#fff;font-family:var(--font-head);font-weight:700;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem}
+.team-card h3{font-family:var(--font-head);font-size:1.05rem}
+.team-card .role{color:var(--cyan);font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+.team-card p{font-size:.9rem;color:var(--grey)}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(135deg,var(--navy),#1e293b);color:#fff;text-align:center;padding:3rem 0}
+.cta-band h2{font-family:var(--font-head);font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:.5rem}
+.cta-band p{color:#cbd5e1;margin-bottom:1.2rem}
+
+/* ---------- Cart panel ---------- */
+.cart-panel{position:fixed;top:0;right:-400px;width:min(380px,92vw);height:100vh;background:#fff;box-shadow:-4px 0 24px rgba(0,0,0,.2);z-index:200;display:flex;flex-direction:column;transition:right .3s ease;visibility:hidden}
+.cart-panel.open{right:0;visibility:visible}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;background:var(--navy);color:#fff}
+.cart-header h2{font-family:var(--font-head);font-size:1.15rem}
+.cart-close{color:#fff;font-size:1.3rem}
+.cart-items{flex:1;overflow-y:auto;padding:.5rem 1.2rem}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.cart-item-info{flex:1}
+.cart-item-info strong{display:block;font-size:.9rem}
+.cart-item-info span{color:var(--amber);font-weight:700;font-size:.85rem}
+.qty-controls{display:flex;align-items:center;gap:.3rem}
+.qty-btn{width:26px;height:26px;border-radius:6px;background:var(--line);font-weight:700;color:var(--navy)}
+.qty-btn:hover{background:var(--cyan);color:var(--navy)}
+.qty-value{min-width:22px;text-align:center;font-weight:700;font-size:.9rem}
+.cart-remove{color:#dc2626;font-size:1rem;padding:.2rem}
+.cart-empty{text-align:center;color:var(--grey);padding:2rem 1rem;font-style:italic}
+.cart-footer{padding:1rem 1.2rem;border-top:2px solid var(--line)}
+.cart-total{font-size:1.05rem;margin-bottom:.8rem;text-align:center}
+.cart-total strong{color:var(--amber);font-size:1.2rem}
+.cart-footer .btn{width:100%;margin-bottom:.5rem}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:150;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.show{opacity:1;visibility:visible}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy);color:#cbd5e1;padding:2.5rem 0 0;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;padding-bottom:2rem}
+.footer-col h3{font-family:var(--font-head);color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+.footer-col p,.footer-col address{font-style:normal;font-size:.9rem;line-height:1.8}
+.footer-col ul li{margin-bottom:.4rem}
+.footer-col a{color:#cbd5e1;font-size:.9rem}
+.footer-col a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid #334155;padding:1rem 0;text-align:center;font-size:.82rem;color:#94a3b8}
+.footer-bottom .container{padding:0}
+
+/* ---------- Mobile ---------- */
+@media(max-width:760px){
+  .nav-toggle{display:block;order:2}
+  .cart-toggle{order:3}
+  .main-nav{order:4;flex-basis:100%;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .main-nav.open{max-height:400px}
+  .main-nav ul{flex-direction:column;gap:0;padding-top:.5rem}
+  .main-nav a{padding:.7rem 1rem;border-radius:6px}
+  .contact-grid,.about-grid{grid-template-columns:1fr}
+  .hero{padding:2.5rem 0}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+}
+@media(max-width:480px){
+  .product-grid{grid-template-columns:1fr}
+  .usp-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER (shared across all "pages")
+     ============================================================ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo-link" data-nav="home" aria-label="VoltEdge Electronics - Home">
+      <svg class="logo-img" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+        <path d="M34 12 L20 36 H30 L28 52 L44 26 H34 Z" fill="#06b6d4"/>
+      </svg>
+      <span class="logo-text">VoltEdge</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home"     class="nav-link active" data-nav="home">Home</a></li>
+        <li><a href="#products" class="nav-link" data-nav="products">Products</a></li>
+        <li><a href="#about"    class="nav-link" data-nav="about">About</a></li>
+        <li><a href="#reviews"  class="nav-link" data-nav="reviews">Reviews</a></li>
+        <li><a href="#contact"  class="nav-link" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open shopping cart">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================
+     CART PANEL (shared)
+     ============================================================ -->
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="cart-items" id="cartItems"></ul>
+  <div class="cart-footer">
+    <p class="cart-total">Total: <strong>UGX <span id="cartTotal">0</span></strong></p>
+    <a href="#contact" class="btn btn-primary" data-nav="contact" id="checkoutBtn">Checkout / Order</a>
+    <button class="btn btn-outline" id="clearCart">Clear Cart</button>
+  </div>
+</aside>
+<div class="overlay" id="overlay" aria-hidden="true"></div>
+
+<!-- ============================================================
+     MAIN — every "page" is a <section>, only one shown at a time
+     ============================================================ -->
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <div class="page" id="page-home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Kampala's Trusted Tech Shop</p>
+          <h1>Genuine Electronics. <em>Honest Prices.</em></h1>
+          <p class="hero-sub">Phones, laptops, TVs and audio — all sealed, all with a 1-year warranty. Free delivery within Kampala on orders above UGX 200,000.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary" data-nav="products">Shop Products</a>
+            <a href="#recommender" class="btn btn-outline">Find My Device</a>
+          </div>
+          <ul class="hero-trust">
+            <li>✔ 1-Year Warranty</li><li>✔ Free Kampala Delivery</li><li>✔ 7-Day Returns</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <svg class="hero-img" viewBox="0 0 400 320" role="img" aria-label="Illustration of a smartphone, laptop and headphones">
+            <rect x="20" y="80" width="120" height="220" rx="18" fill="#1e293b" stroke="#06b6d4" stroke-width="4"/>
+            <rect x="32" y="100" width="96" height="170" rx="6" fill="#0ea5e9"/>
+            <circle cx="80" cy="285" r="8" fill="#06b6d4"/>
+            <rect x="160" y="120" width="200" height="130" rx="10" fill="#334155" stroke="#06b6d4" stroke-width="4"/>
+            <rect x="172" y="132" width="176" height="96" rx="4" fill="#0f172a"/>
+            <path d="M180 132 L340 132" stroke="#06b6d4" stroke-width="2"/>
+            <rect x="150" y="250" width="220" height="14" rx="6" fill="#475569"/>
+            <path d="M300 40 q-40 0 -40 40 v40 a40 40 0 0 0 80 0 v-40 q0 -40 -40 -40z" fill="none" stroke="#f59e0b" stroke-width="5"/>
+            <rect x="278" y="80" width="18" height="60" rx="9" fill="#f59e0b"/>
+            <rect x="304" y="80" width="18" height="60" rx="9" fill="#f59e0b"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature visual: voltage divider -->
+    <div class="voltage-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 L150,20 L170,5 L190,35 L210,5 L230,35 L250,20 L1200,20"/></svg>
+    </div>
+
+    <section class="why-us">
+      <div class="container">
+        <h2 class="section-title">Why VoltEdge?</h2>
+        <div class="usp-grid">
+          <article class="usp-card"><div class="usp-icon" aria-hidden="true">🛡️</div><h3>100% Genuine Stock</h3><p>Every device is sealed with manufacturer warranty. We don't sell refurbished goods as new.</p></article>
+          <article class="usp-card"><div class="usp-icon" aria-hidden="true">🚚</div><h3>Free Kampala Delivery</h3><p>Same-day delivery within Kampala for orders above UGX 200,000. Pay on delivery available.</p></article>
+          <article class="usp-card"><div class="usp-icon" aria-hidden="true">🔧</div><h3>Free Setup &amp; Support</h3><p>We set up your device and teach you to use it. WhatsApp support for 30 days after purchase.</p></article>
+          <article class="usp-card"><div class="usp-icon" aria-hidden="true">💰</div><h3>Price Match Promise</h3><p>Find it cheaper in Kampala with a receipt? We'll match the price.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured">
+      <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Hand-picked best-sellers this month.</p>
+        <div class="product-grid" id="featuredGrid"></div>
+        <div class="center-link"><a href="#products" class="btn btn-outline" data-nav="products">View All Products →</a></div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE INTERACTIVE FEATURE: Find My Device -->
+    <section class="recommender-section" id="recommender">
+      <div class="container">
+        <h2 class="section-title">Find My Device</h2>
+        <p class="section-sub">Answer 2 questions. We'll pick the best product for you.</p>
+        <div class="recommender-box">
+          <div class="rec-step" id="recStep1">
+            <p class="rec-question">1. What's your budget?</p>
+            <div class="rec-options">
+              <button class="rec-btn" data-budget="low">Under UGX 300,000</button>
+              <button class="rec-btn" data-budget="mid">UGX 300K – 1.5M</button>
+              <button class="rec-btn" data-budget="high">Above UGX 1.5M</button>
+            </div>
+          </div>
+          <div class="rec-step hidden" id="recStep2">
+            <p class="rec-question">2. What will you mainly use it for?</p>
+            <div class="rec-options">
+              <button class="rec-btn" data-use="calls">Calls &amp; social media</button>
+              <button class="rec-btn" data-use="work">Work &amp; study</button>
+              <button class="rec-btn" data-use="entertainment">Movies, music &amp; gaming</button>
+            </div>
+          </div>
+          <div class="rec-result hidden" id="recResult" aria-live="polite"></div>
+          <button class="btn btn-outline hidden" id="recReset">Start Over</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial"><p>"Bought a laptop here after checking three shops. Best price and free setup."</p><footer>— Peter M., Ntinda</footer></blockquote>
+          <blockquote class="testimonial"><p>"Phone came sealed with warranty. They transferred my data from the old one."</p><footer>— Aisha K., Wandegeya</footer></blockquote>
+          <blockquote class="testimonial"><p>"Free same-day delivery to my office. That's how business should be done."</p><footer>— Brian O., Kololo</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Ready to Upgrade Your Tech?</h2>
+        <p>Visit us on Kampala Road or order online with pay-on-delivery.</p>
+        <a href="#contact" class="btn btn-light" data-nav="contact">Get in Touch</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <div class="page hidden" id="page-products">
+    <section class="page-hero">
+      <div class="container"><h1>Our Products</h1><p>Genuine devices with manufacturer warranty. Prices in UGX.</p></div>
+    </section>
+    <section class="products-section">
+      <div class="container">
+        <div class="filter-bar">
+          <label for="searchInput" class="sr-only">Search products</label>
+          <input type="search" id="searchInput" placeholder="Search products…">
+          <div class="filter-buttons" role="group" aria-label="Filter by category">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="phone">Phones</button>
+            <button class="filter-btn" data-filter="laptop">Laptops</button>
+            <button class="filter-btn" data-filter="tv">TVs</button>
+            <button class="filter-btn" data-filter="audio">Audio</button>
+            <button class="filter-btn" data-filter="accessory">Accessories</button>
+          </div>
+        </div>
+        <p id="productCount" class="product-count" aria-live="polite"></p>
+        <div class="product
